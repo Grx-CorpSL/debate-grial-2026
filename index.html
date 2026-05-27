@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santo Grial — Debate BP Verano 2026</title>
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface2: #232736;
+  --border: #2d3148;
+  --text: #e8eaf0;
+  --muted: #8b90a7;
+  --accent: #7c8cf8;
+  --fase1: #3b82f6;
+  --fase2: #8b5cf6;
+  --fase3: #f59e0b;
+  --fase4: #10b981;
+  --quote: #6ee7b7;
+  --link: #93c5fd;
+  --star: #fbbf24;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.6;padding:0 0 60px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:4px 10px;border-radius:20px;border:1px solid var(--border);transition:all .15s}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+nav .brand{color:var(--text);font-weight:700;font-size:14px;margin-right:8px;flex-shrink:0}
+
+/* LAYOUT */
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+
+/* HEADER */
+header{padding:40px 20px 24px;max-width:760px;margin:0 auto}
+h1{font-size:clamp(22px,5vw,32px);font-weight:800;color:var(--text);line-height:1.2}
+h1 span{color:var(--accent)}
+.tagline{color:var(--muted);margin-top:8px;font-size:15px}
+.apuntes-box{margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px}
+.apuntes-box h3{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.apuntes-box ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:5px}
+.apuntes-box li{font-size:13px;color:var(--muted);padding-left:16px;position:relative}
+.apuntes-box li::before{content:"›";position:absolute;left:0;color:var(--accent)}
+.apuntes-box strong{color:var(--text)}
+
+/* SECTION TITLES */
+h2{font-size:18px;font-weight:700;color:var(--text);margin:40px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h2.fase{display:flex;align-items:center;gap:10px}
+h2.fase .badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;color:#fff;white-space:nowrap}
+.f1 .badge{background:var(--fase1)}
+.f2 .badge{background:var(--fase2)}
+.f3 .badge{background:var(--fase3)}
+.f4 .badge{background:var(--fase4)}
+
+/* SEMANA DETAILS */
+details.semana{border:1px solid var(--border);border-radius:10px;margin-bottom:10px;overflow:hidden}
+details.semana[open]{border-color:var(--accent)}
+details.semana summary{padding:14px 18px;cursor:pointer;display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;list-style:none;background:var(--surface);user-select:none}
+details.semana summary::-webkit-details-marker{display:none}
+details.semana summary::before{content:"▶";font-size:10px;color:var(--muted);transition:transform .2s;flex-shrink:0}
+details.semana[open] summary::before{transform:rotate(90deg)}
+details.semana summary .num{font-size:11px;font-weight:800;padding:2px 8px;border-radius:20px;color:#fff;flex-shrink:0}
+.f1 summary .num{background:var(--fase1)}
+.f2 summary .num{background:var(--fase2)}
+.f3 summary .num{background:var(--fase3)}
+.f4 summary .num{background:var(--fase4)}
+.semana-body{padding:18px}
+
+/* QUOTE */
+blockquote{margin:14px 0;padding:12px 16px;background:rgba(110,231,183,.06);border-left:3px solid var(--quote);border-radius:0 8px 8px 0}
+blockquote p{font-style:italic;color:var(--text);font-size:14px;line-height:1.6}
+blockquote .source{font-size:12px;color:var(--muted);font-style:normal;margin-top:6px;display:block}
+
+/* LABEL */
+.concepto-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--quote);margin-bottom:8px}
+.objetivo-label{font-size:13px;color:var(--muted);margin:12px 0 14px;padding:10px 14px;background:var(--surface2);border-radius:8px;border-left:3px solid var(--accent)}
+.ejercicio{font-size:13px;color:var(--text);margin-top:14px;padding:12px 14px;background:var(--surface2);border-radius:8px;border-left:3px solid var(--fase3)}
+.ejercicio::before{content:"Ejercicio: ";font-weight:700;color:var(--fase3)}
+
+/* TABLES */
+.table-wrap{overflow-x:auto;margin:14px 0;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:500px}
+th{background:var(--surface2);color:var(--muted);font-weight:600;padding:8px 12px;text-align:left;border-bottom:2px solid var(--border);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+td a{color:var(--link);text-decoration:none}
+td a:hover{text-decoration:underline}
+.stars{color:var(--star);white-space:nowrap}
+.buscar{font-style:italic;color:var(--muted);font-size:12px}
+td strong{color:var(--accent)}
+
+/* ARSENAL SECTION */
+.arsenal-grid{display:grid;gap:14px;margin-top:16px}
+.arsenal-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px}
+.arsenal-card h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:12px}
+
+/* TOP10 */
+.top10{counter-reset:top10;display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.top10-item{display:flex;gap:12px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:8px}
+.top10-item:first-child{border-color:var(--star);background:rgba(251,191,36,.04)}
+.top10-num{flex-shrink:0;width:28px;height:28px;background:var(--surface2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--muted)}
+.top10-item:first-child .top10-num{background:rgba(251,191,36,.2);color:var(--star)}
+.top10-content{flex:1;min-width:0}
+.top10-title{font-weight:600;font-size:14px;color:var(--text);margin-bottom:3px}
+.top10-title em{font-style:normal;color:var(--muted);font-size:12px;margin-left:6px}
+.top10-foco{font-size:12px;color:var(--muted);margin-top:4px}
+.top10-foco span{color:var(--quote)}
+
+/* TORNEOS */
+.torneos-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.torneos-tabs button{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:6px 14px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:500;transition:all .15s}
+.torneos-tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* FOOTER */
+footer{max-width:760px;margin:40px auto 0;padding:20px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
+
+/* RESPONSIVE */
+@media(max-width:520px){
+  nav{padding:8px 12px;gap:6px}
+  nav .brand{font-size:13px}
+  nav a{font-size:12px;padding:3px 8px}
+  .wrap,header{padding:0 14px}
+  header{padding:24px 14px 16px}
+  h1{font-size:22px}
+  .semana-body{padding:14px}
+}
+
+/* PRINT */
+@media print{
+  nav,details.semana summary::before{display:none}
+  details.semana{border:none;border-bottom:1px solid #ccc}
+  details.semana:not([open]){display:block}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">Santo Grial</span>
+  <a href="#plan">Plan 12 semanas</a>
+  <a href="#arsenal">Arsenal</a>
+  <a href="#rondas">Rondas</a>
+  <a href="#torneos">Torneos</a>
+</nav>
+
+<header>
+  <h1>Santo Grial — <span>Debate BP</span> · Verano 2026</h1>
+  <p class="tagline">Abre esto, mira la semana en la que estás, y sabrás exactamente qué consumir hoy.</p>
+  <div class="apuntes-box">
+    <h3>Apuntes de referencia (carpeta Debate)</h3>
+    <ul>
+      <li><strong>APUNTES _NO BÁSICOS_ .docx</strong> — ejecución, estructura, análisis de moción</li>
+      <li><strong>NARRATIVAS, INCENTIVOS, RELACIONES Y CURSILADAS.docx</strong> — mecanismos de comportamiento</li>
+      <li><strong>PRINCIPIOS.docx</strong> — deontología vs consecuencialismo</li>
+      <li><strong>ECONOMÍA .docx / POLÍTICA .docx / DERECHO.docx / etc.</strong> — casefiles por área</li>
+      <li><strong>Apuntes de debate.pdf</strong> — base teórica</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================================================ PLAN -->
+<h2 id="plan">Plan de Entrenamiento (12 Semanas)</h2>
+<p style="font-size:13px;color:var(--muted);margin-bottom:20px">Cada semana tiene un concepto de los apuntes como eje central. Ver vídeos con ese concepto en mente.</p>
+
+<!-- FASE 1 -->
+<h2 class="fase f1"><span>FASE 1</span><span class="badge">Semanas 1–3</span> Fundamentos y Rol</h2>
+
+<details class="semana f1" open>
+<summary><span class="num">S1</span> Formato + Estructura del discurso</summary>
+<div class="semana-body">
+  <div class="concepto-label">Concepto de los apuntes</div>
+  <blockquote>
+    <p>"El prep es cronológico, tu discurso es lógico. La primera idea que has pensado no tiene por qué ser la idea con la que abras el discurso."</p>
+    <span class="source">— APUNTES _NO BÁSICOS_ .docx</span>
+  </blockquote>
+  <blockquote>
+    <p>"Habitualmente los primeros discursos deberían verse parecidos a: Modelo/Encuadre → Mecanismos → Impactos → Comparativa → Recapitulación."</p>
+  </blockquote>
+  <div class="objetivo-label">Objetivo: entender el formato y ver cómo los mejores ejecutan esa estructura.</div>
+  <div class="table-wrap"><table>
+    <tr><th>Día</th><th>Material</th><th>Tipo</th><th>Link</th></tr>
+    <tr><td>Lun</td><td>WUDC Manual Cap.1 (Formato BP) — leer completo</td><td>PDF</td><td><a href="https://www.nwforensics.org/su-debate/WUDC%20Manual%20Oct%2017%202025.pdf" target="_blank">Abrir</a></td></tr>
+    <tr><td>Mar</td><td>BP Explained — Vancouver Debate Academy</td><td>Video 5min</td><td><a href="https://www.youtube.com/watch?v=Kgvx7Z7dR9U" target="_blank">YouTube</a></td></tr>
+    <tr><td>Mié</td><td>Introduction to BP Debating (Recorded Training oficial)</td><td>Video 45min</td><td><a href="https://www.youtube.com/watch?v=ir1t9-w-Qu4" target="_blank">YouTube</a></td></tr>
+    <tr><td>Jue</td><td>Parker's Intro to BP Guide — Analysis, Rebuttal &amp; Framing</td><td>PDF</td><td><a href="https://www.nwforensics.org/su-debate/Parker%27s%20Intro%20to%20BP%20Guide%20-%20Analysis,%20Rebuttal,%20and%20Framing.pdf" target="_blank">Abrir</a></td></tr>
+    <tr><td>Vie</td><td><strong>WUDC 2016 Final</strong> — ver completo. Anotar la estructura de cada discurso.</td><td>Ronda</td><td><span class="buscar">Buscar: "WUDC 2016 Grand Final Thessaloniki"</span></td></tr>
+  </table></div>
+  <div class="ejercicio">Al ver la final, escribe en papel la estructura de cada speech. Compara con el esquema de los apuntes.</div>
+</div>
+</details>
+
+<details class="semana f1">
+<summary><span class="num">S2</span> PM Speech y Flagging</summary>
+<div class="semana-body">
+  <div class="concepto-label">Concepto de los apuntes</div>
+  <blockquote>
+    <p>"Flagging macro: una forma más descriptiva sería: 'voy a explicar tres cosas: en primer lugar hablaré sobre cómo X genera Y, en segundo lugar sobre Z...' Dado que los títulos son más largos, deberemos dictarlos al juez con lentitud."</p>
+    <span class="source">— APUNTES _NO BÁSICOS_ .docx</span>
+  </blockquote>
+  <blockquote>
+    <p>"El primer minuto es oro porque el juez está más fresco y receptivo. Añade el core de tu estrategia al principio."</p>
+  </blockquote>
+  <div class="objetivo-label">Objetivo: analizar cómo los mejores PM speeches hacen flagging y usan el primer minuto.</div>
+  <div class="table-wrap"><table>
+    <tr><th>Día</th><th>Material</th><th>Tipo</th><th>Link</th></tr>
+    <tr><td>Lun</td><td>BP Workshop 1: Motion Prep &amp; Argument Generation</td><td>Video workshop</td><td><a href="https://www.youtube.com/watch?v=zJz94XG9kkc" target="_blank">YouTube</a></td></tr>
+    <tr><td>Mar</td><td>BP Workshop 2: Case Strategy &amp; PM/LO Speeches</td><td>Video workshop</td><td><a href="https://www.youtube.com/watch?v=EpLqPTdHy80" target="_blank">YouTube</a></td></tr>
+    <tr><td>Mié</td><td><strong>WUDC 2016 Final — Bo Seo PM</strong> (re-ver solo el primer speech)</td><td>Análisis</td><td><span class="buscar">Buscar: "WUDC 2016 Grand Final Thessaloniki"</span></td></tr>
+    <tr><td>Jue</td><td><strong>WUDC 2014 Final — Josh Zoffer PM</strong> (India free market)</td><td>Ronda</td><td><span class="buscar">Buscar: "WUDC 2014 Final Chennai"</span></td></tr>
+    <tr><td>Vie</td><td>Juanita Hincapié — Speaking &amp; Judging as ESL/EFL Debater</td><td>Video técnica</td><td><a href="https://www.youtube.com/channel/UCWrEiwqP-05MTQzILHsrywQ" target="_blank">YouTube</a></td></tr>
+  </table></div>
+  <div class="ejercicio">Transcribe los primeros 90 segundos de Bo Seo (WUDC 2016 Final PM). ¿Cómo usa el primer minuto? ¿Qué carga de la prueba establece antes de que nadie le pueda atacar?</div>
+</div>
+</details>
+
+<details class="semana f1">
+<summary><span class="num">S3</span> Deputy/LO y Refutación</summary>
+<div class="semana-body">
+  <div class="concepto-label">Concepto de los apuntes</div>
+  <blockquote>
+    <p>"MODELO A (básico) del segundo discurso: RECONSTRUCCIÓN → REFUTACIÓN → EXTENSIÓN."</p>
+  </blockquote>
+  <blockquote>
+    <p>"Debemos evitar el double commit, es decir, apoyar en una tarea que ya está siendo realizada de forma satisfactoria por nuestro compañero."</p>
+    <span class="source">— APUNTES _NO BÁSICOS_ .docx</span>
+  </blockquote>
+  <div class="objetivo-label">Objetivo: ver cómo se estructura la refutación y la reconstrucción en discursos de segundo orador.</div>
+  <div class="table-wrap"><table>
+    <tr><th>Día</th><th>Material</th><th>Tipo</th><th>Link</th></tr>
+    <tr><td>Lun</td><td>BP Workshop 3: Deputy Speeches &amp; Rebuttal</td><td>Video workshop</td><td><a href="https://www.youtube.com/watch?v=-oicMC4_ylE" target="_blank">YouTube</a></td></tr>
+    <tr><td>Mar</td><td><strong>WUDC 2016 QF1 — Harvard DPM</strong> (Black Secessionary State)</td><td>Ronda</td><td><span class="buscar">Buscar: "WUDC 2016 QF1"</span></td></tr>
+    <tr><td>Mié</td><td><strong class="stars">★★★</strong> <strong>HWS Round Robin 2015 — Michael Dunn-Goekjian DPM</strong> (Civil Society)</td><td>Ronda</td><td><span class="buscar">Buscar: "HWS Round Robin 2015 Civil Society"</span></td></tr>
+    <tr><td>Jue</td><td><strong>WUDC 2011 Final — Monash DPM</strong> (Zimbabwe)</td><td>Ronda</td><td><span class="buscar">Buscar: "WUDC 2011 Final Zimbabwe"</span></td></tr>
+    <tr><td>Vie</td><td>Juanita Hincapié — Cómo hacer un buen látigo</td><td>Video técnica</td><td><a href="https://www.youtube.com/channel/UCWrEiwqP-05MTQzILHsrywQ" target="_blank">YouTube</a></td></tr>
+  </table></div>
+</div>
+</details>
+
+<!-- FASE 2 -->
+<h2 class="fase f2"><span>FASE 2</span><span class="badge">Semanas 4–6</span> Técnica Avanzada</h2>
+
+<details class="semana f2">
+<summary><span class="num">S4</span> Extensions y Posicionamiento de Caso</summary>
+<div class="semana-body">
+  <div class="concepto-label">Concepto de los apuntes</div>
+  <blockquote>
+    <p>"En extensiones: al principio del turno puede haber posicionamiento (qué ha sucedido en el debate y por qué es necesaria nuestra extensión). Los razonamientos pueden ir acompañados de una diferenciación de la alta."</p>
+    <span class="source">— APUNTES _NO BÁSICOS_ .docx</span>
+  </blockquote>
+  <blockquote>
+    <p>"Los jueces no tienen por qué ser hábiles a la hora de seguir el movimiento del debate. Debemos dedicar tiempo a posicionar el caso, explicando con lentitud y de forma muy clara qué vamos a probar y cómo eso interactúa con los otros equipos."</p>
+  </blockquote>
+  <div class="objetivo-label">Objetivo: entender cómo una extensión añade sin repetir, y cómo posicionarse en relación a la primera casa.</div>
+  <div class="table-wrap"><table>
+    <tr><th>Día</th><th>Material</th><th>Tipo</th><th>Link</th></tr>
+    <tr><td>Lun</td><td>Tactics in BP Debating — Niki Angelov</td><td>Video técnica</td><td><a href="https://www.youtube.com/watch?v=RCQ8gE5yHeY" target="_blank">YouTube</a></td></tr>
+    <tr><td>Mar</td><td>Advanced Strategy in BP Debating</td><td>Video avanzado</td><td><a href="https://www.youtube.com/watch?v=AZViPZYFdZs" target="_blank">YouTube</a></td></tr>
+    <tr><td>Mié</td><td><strong class="stars">★★★</strong> <strong>Yale IV 2014 Semi — Bo Seo MO</strong> (Forced Population Transfers)</td><td>Ronda</td><td><span class="buscar">Buscar: "Yale IV 2014 Semi Bo Seo"</span></td></tr>
+    <tr><td>Jue</td><td><strong class="stars">★★★</strong> <strong>WUDC 2016 Semi — Bo Seo MG</strong> (Colonial History)</td><td>Ronda</td><td><span class="buscar">Buscar: "WUDC 2016 Semi Bo Seo MG"</span></td></tr>
+    <tr><td>Vie</td><td>Train and Talk — Antonio Fàbregat + Javier de la Puerta</td><td>Cursos ES</td><td><a href="https://www.trainandtalkonline.es" target="_blank">Web</a></td></tr>
+  </table></div>
+  <div class="ejercicio">Después de ver la MG de Bo Seo (WUDC 2016 Semi), responde: ¿Qué añade que OG no había dicho? ¿Cómo se diferencia explícitamente de su primera casa?</div>
+</div>
+</details>
+
+<details class="semana f2">
+<summary><span class="num">S5</span> Whip: Modelo B Avanzado</summary>
+<div class="semana-body">
+  <div class="concepto-label">Concepto de los apuntes</div>
+  <blockquote>
+    <p>"MODELO B (avanzado) del látigo: Explicación de los choques del debate → Por qué ganamos en el choque 1 (la baja aporta X... la diagonal aporta X... nuestra alta aporta X) → Recapitulación final."</p>
+    <span class="source">— APUNTES _NO BÁSICOS_ .docx</span>
+  </blockquote>
+  <blockquote>
+    <p>"En comparativas cerradas, debemos evitar el tono nervioso, acelerado o con ira. Debemos generar tranquilidad al juez, hacerle ver que nuestra lectura es simple, que la compraría él y cualquiera porque depende de algo muy evidente."</p>
+  </blockquote>
+  <div class="objetivo-label">Objetivo: estudiar los mejores whips del mundo y analizar cómo construyen la narrativa de victoria.</div>
+  <div class="table-wrap"><table>
+    <tr><th>Día</th><th>Material</th><th>Tipo</th><th>Link</th></tr>
+    <tr><td>Lun</td><td><strong class="stars">★★★</strong> <strong>EUDC 2012 — Harish GW</strong> (Religious orgs &amp; electoral process)</td><td>Ronda</td><td><span class="buscar">Buscar: "EUDC 2012 Harish Natarajan whip"</span></td></tr>
+    <tr><td>Mar</td><td><strong class="stars">★★★</strong> <strong>WUDC 2016 Semi — Fanele Mashwama GW</strong></td><td>Ronda</td><td><span class="buscar">Buscar: "WUDC 2016 Semi Fanele GW"</span></td></tr>
+    <tr><td>Mié</td><td><strong class="stars">★★</strong> <strong>EUDC 2016 SF1 — Michael Dunn-Goekjian OW</strong> (Acid attacks)</td><td>Ronda</td><td><span class="buscar">Buscar: "EUDC 2016 SF1 Michael Dunn-Goekjian"</span></td></tr>
+    <tr><td>Jue</td><td><strong class="stars">★★★</strong> <strong>HWS RR 2014 Final — Daniel Swain GW</strong> (con flow disponible)</td><td>Ronda+flow</td><td><span class="buscar">Buscar: "HWS Round Robin 2014 Final"</span></td></tr>
+    <tr><td>Vie</td><td>Structural Reasons Podcast — Niki Angelov ep. 16</td><td>Podcast</td><td><a href="https://open.spotify.com/show/2IutOyR7Ztn8bSLmYVo5fD" target="_blank">Spotify</a></td></tr>
+  </table></div>
+  <div class="ejercicio">Ver el whip de Harish (EUDC 2012) y responder: ¿Cómo explica los choques del debate? ¿Usa el Modelo A o el B? ¿Cuándo hace comparativas con equipos diagonales?</div>
+</div>
+</details>
+
+<details class="semana f2">
+<summary><span class="num">S6</span> Análisis de Moción y Prep Time</summary>
+<div class="semana-body">
+  <div class="concepto-label">Concepto de los apuntes</div>
+  <blockquote>
+    <p>"Radiografía de la moción: ¿Con qué debo comparar lo que propone la moción? ¿Qué sé sobre este tema? ¿Por qué adjudicación ha puesto este wording en concreto? ¿El wording me impone alguna carga de la prueba especial?"</p>
+    <span class="source">— APUNTES _NO BÁSICOS_ .docx</span>
+  </blockquote>
+  <blockquote>
+    <p>"Los debates se ganan en comparativa. Es imposible hacer un buen análisis de una moción sin preguntarse por el caso de la otra bancada."</p>
+  </blockquote>
+  <blockquote>
+    <p>"SIEMPRE anotar los casos de forma enumerada y diferenciada. Buscad la interpretación más fácil y sencilla de los choques."</p>
+  </blockquote>
+  <div class="table-wrap"><table>
+    <tr><th>Día</th><th>Material</th><th>Tipo</th><th>Link</th></tr>
+    <tr><td>Lun</td><td>WUDC Manual Cap.2 (Cómo juzgar) — leer</td><td>PDF</td><td><a href="https://www.nwforensics.org/su-debate/WUDC%20Manual%20Oct%2017%202025.pdf" target="_blank">Abrir</a></td></tr>
+    <tr><td>Mar</td><td>Recorded Training: Judging BP Debating</td><td>Video oficial</td><td><a href="https://www.youtube.com/watch?v=mmy7bscJA98" target="_blank">YouTube</a></td></tr>
+    <tr><td>Mié</td><td>Judging BP (Jessica Musulin, WUDC Chief Adjudicator)</td><td>Video</td><td><a href="https://www.youtube.com/watch?v=aoCEMMr63UM" target="_blank">YouTube</a></td></tr>
+    <tr><td>Jue</td><td>Deliberación y retroalimentación — Juanita Hincapié</td><td>Workshop</td><td><a href="https://www.youtube.com/channel/UCWrEiwqP-05MTQzILHsrywQ" target="_blank">YouTube</a></td></tr>
+    <tr><td>Vie</td><td>Tomar 3 mociones de hellomotions.com, hacer radiografía completa (15min por moción)</td><td>Práctica</td><td><a href="https://hellomotions.com/" target="_blank">hellomotions.com</a></td></tr>
+  </table></div>
+</div>
+</details>
+
+<!-- FASE 3 -->
+<h2 class="fase f3"><span>FASE 3</span><span class="badge">Semanas 7–9</span> Campeonatos y Estilo</h2>
+
+<details class="semana f3">
+<summary><span class="num">S7</span> Bo Seo: la escuela Harvard</summary>
+<div class="semana-body">
+  <div class="concepto-label">Concepto de los apuntes</div>
+  <blockquote>
+    <p>"Añadir ejemplos hace que nuestro argumento parezca más veraz y menos especulativo. Si algo no es intuitivo o va contra las creencias del juez, usa analogías."</p>
+    <span class="source">— APUNTES _NO BÁSICOS_ .docx</span>
+  </blockquote>
+  <blockquote>
+    <p>"Los actores no son monolitos. Di: 'Aunque Rusia tiene X intereses, el dinero es el más acuciante en estos momentos, por lo que hará X.'"</p>
+  </blockquote>
+  <div class="objetivo-label">Objetivo: analizar el estilo de Bo Seo — cómo construye credibilidad, usa ejemplos, y gradúa sus impactos.</div>
+  <div class="table-wrap"><table>
+    <tr><th>Día</th><th>Material</th><th>Tipo</th><th>Link</th></tr>
+    <tr><td>Lun</td><td>"Debate 101 with Harvard's Bo Seo" — Big Think</td><td>Video</td><td><span class="buscar">Buscar: "Debate 101 Bo Seo Big Think"</span></td></tr>
+    <tr><td>Mar</td><td>"Train for any argument" — Bo Seo Harvard</td><td>Video</td><td><span class="buscar">Buscar: "Train for any argument Bo Seo"</span></td></tr>
+    <tr><td>Mié</td><td>Todos los debates de Bo Seo — Playlist</td><td>Playlist</td><td><a href="https://www.youtube.com/playlist?list=PL5Uayezk8HMXfVpcLLuZmndl9WyK3wNwm" target="_blank">YouTube</a></td></tr>
+    <tr><td>Jue</td><td>Libro "Good Arguments" — Bo Seo, Caps 1-5</td><td>Libro</td><td>Penguin Random House (2022)</td></tr>
+    <tr><td>Vie</td><td><strong>USUDC 2015 Final — Bo Seo PM</strong> (Undocumented immigrants)</td><td>Ronda</td><td><span class="buscar">Buscar: "USUDC 2015 Final Bo Seo"</span></td></tr>
+  </table></div>
+</div>
+</details>
+
+<details class="semana f3">
+<summary><span class="num">S8</span> Harish y Finkel: síntesis y principios</summary>
+<div class="semana-body">
+  <div class="concepto-label">Concepto de los apuntes (de PRINCIPIOS.docx)</div>
+  <blockquote>
+    <p>"En debate, debatir de forma consecuencialista suele ser la forma más sencilla de ganar. La mayor parte de debates suceden dentro de un paradigma exclusivamente utilitarista."</p>
+  </blockquote>
+  <blockquote>
+    <p>"La baja de oposición que dice 'incluso si la tortura sirviese para conseguir información en todos los casos, sería ilegítima' ha traído principios. El resto no. Eso mismo hace ver cuando empieza su intervención diciendo 'incluso si...' — es decir, independientemente de las consecuencias."</p>
+    <span class="source">— PRINCIPIOS.docx</span>
+  </blockquote>
+  <div class="objetivo-label">Objetivo: ver cómo los mejores integran principios deontológicos cuando el consecuencialismo está neutralizado.</div>
+  <div class="table-wrap"><table>
+    <tr><th>Día</th><th>Material</th><th>Tipo</th><th>Link</th></tr>
+    <tr><td>Lun</td><td>Indian Debating League MasterClass — Harish Natarajan</td><td>Workshop</td><td><span class="buscar">Buscar: "Indian Debating League Harish Natarajan"</span></td></tr>
+    <tr><td>Mar</td><td>Harish vs IBM Project Debater (2019) — evento histórico</td><td>Video</td><td><span class="buscar">Buscar: "Harish Natarajan IBM Project Debater"</span></td></tr>
+    <tr><td>Mié</td><td>Todos los debates de Harish — Playlist</td><td>Playlist</td><td><a href="https://www.youtube.com/playlist?list=PL6qY-ptEXTSMmaOwfDuQmpxsMKkKOrQml" target="_blank">YouTube</a></td></tr>
+    <tr><td>Jue</td><td>Victor Finkel — Playlist completa</td><td>Playlist</td><td><a href="https://www.youtube.com/playlist?list=PLYkGTSMfKpGzLIjb5o-QlbrmnBjw58t2x" target="_blank">YouTube</a></td></tr>
+    <tr><td>Vie</td><td><strong class="stars">★★★</strong> <strong>WUDC 2011 Final — Victor Finkel PM</strong> (Zimbabwe)</td><td>Ronda</td><td><span class="buscar">Buscar: "WUDC 2011 Final Victor Finkel"</span></td></tr>
+  </table></div>
+</div>
+</details>
+
+<details class="semana f3">
+<summary><span class="num">S9</span> Incentivos, narrativas y circuito hispano</summary>
+<div class="semana-body">
+  <div class="concepto-label">Concepto de los apuntes (NARRATIVAS, INCENTIVOS, RELACIONES Y CURSILADAS.docx)</div>
+  <blockquote>
+    <p>"Las experiencias pasadas controlan cómo los individuos entienden situaciones. Alguien que ha tenido experiencias repetidas de fracaso puede ser menos propenso a intentar nuevas acciones."</p>
+  </blockquote>
+  <blockquote>
+    <p>"Las creencias y opiniones socializadas influyen en cómo los individuos pesan diferentes prioridades. Se forman a través de la interacción constante con la familia, amigos y la comunidad."</p>
+  </blockquote>
+  <blockquote>
+    <p>"La percepción de quién está dentro de su grupo (in-group) y quién está fuera (out-group) controla a quién priorizan proteger más."</p>
+    <span class="source">— NARRATIVAS, INCENTIVOS, RELACIONES Y CURSILADAS.docx</span>
+  </blockquote>
+  <div class="objetivo-label">Objetivo: usar este marco de incentivos/narrativas para construir mecanismos más sofisticados.</div>
+  <div class="table-wrap"><table>
+    <tr><th>Día</th><th>Material</th><th>Tipo</th><th>Link</th></tr>
+    <tr><td>Lun</td><td>BP Online UFV — explorar biblioteca</td><td>Canal ES</td><td><a href="https://www.youtube.com/channel/UCKSPj-5Sr21Dnyy8cg4de7g" target="_blank">YouTube</a></td></tr>
+    <tr><td>Mar</td><td>Formación para el Debate BP — Playlist español</td><td>Playlist ES</td><td><a href="https://www.youtube.com/playlist?list=PLohbfFKmdIRIBXPT-s5PaZXdMK8tVjWgr" target="_blank">YouTube</a></td></tr>
+    <tr><td>Mié</td><td>Antonio Fàbregat — "Comunicación y cómo hacerla mejor"</td><td>Entrevista ES</td><td><span class="buscar">Buscar: "Antonio Fabregat debate oratoria comunicación"</span></td></tr>
+    <tr><td>Jue</td><td>Liga CICAE-UCJC — Finales en español</td><td>Videos ES</td><td><a href="https://www.youtube.com/watch?v=BojyxGwhriM" target="_blank">YouTube</a></td></tr>
+    <tr><td>Vie</td><td>Mauricio Jarufre — buscar todo su contenido disponible</td><td>YouTube ES</td><td><span class="buscar">Buscar: "Mauricio Jarufre debate"</span></td></tr>
+  </table></div>
+  <div class="ejercicio">Toma una moción de MOVIMIENTOS SOCIALES.docx y construye un mecanismo usando el marco de NARRATIVAS: ¿qué experiencias pasadas moldean el incentivo del actor? ¿Qué creencias socializadas tiene? ¿Con qué in-group se identifica?</div>
+</div>
+</details>
+
+<!-- FASE 4 -->
+<h2 class="fase f4"><span>FASE 4</span><span class="badge">Semanas 10–12</span> Práctica Intensiva y Áreas</h2>
+
+<details class="semana f4">
+<summary><span class="num">S10</span> Economía y Política: encuadre es todo</summary>
+<div class="semana-body">
+  <div class="concepto-label">Concepto de los apuntes (ECONOMÍA .docx)</div>
+  <blockquote>
+    <p>"Si hay choques típicos en mociones de economía, no es tan importante conocer estos choques como aprender a encuadrar. Los debates de economía se suelen ganar con el encuadre: una medida económica es óptima si y sólo si se aplica en el contexto adecuado."</p>
+    <span class="source">— ECONOMÍA .docx</span>
+  </blockquote>
+  <blockquote>
+    <p>"Carga de la prueba mínima vs. máxima: Carga mínima a ganar: el proceso de ampliación tiene beneficios en sí mismo. Se puede probar en 3-4 minutos, dejando 9-10 minutos restantes para añadir preventivas, respuestas o ponderaciones."</p>
+    <span class="source">— APUNTES _NO BÁSICOS_ .docx</span>
+  </blockquote>
+  <div class="table-wrap"><table>
+    <tr><th>Día</th><th>Material</th><th>Tipo</th><th>Leer antes</th></tr>
+    <tr><td>Lun</td><td><strong>EUDC 2017 Semi 1</strong> — Regret financial sector deregulation</td><td>Ronda</td><td><strong>ECONOMÍA .docx</strong></td></tr>
+    <tr><td>Mar</td><td><strong>WUDC 2014 Final</strong> — India aggressive free market policies</td><td>Ronda</td><td><strong>ECONOMÍA .docx</strong></td></tr>
+    <tr><td>Mié</td><td><strong>HWS RR 2014 Final</strong> — Environmental policy by unelected scientists</td><td>Ronda+flow</td><td><strong>POLÍTICA .docx</strong></td></tr>
+    <tr><td>Jue</td><td><strong>EUDC 2013</strong> — Give more votes based on current affairs test</td><td>Ronda</td><td><strong>POLÍTICA .docx</strong></td></tr>
+    <tr><td>Vie</td><td>Just Seo You Know — leer transcripciones + ver videos</td><td>Análisis</td><td><a href="https://justseoyouknow.com/" target="_blank">justseoyouknow.com</a></td></tr>
+  </table></div>
+</div>
+</details>
+
+<details class="semana f4">
+<summary><span class="num">S11</span> Derecho, RRII y Movimientos Sociales</summary>
+<div class="semana-body">
+  <div class="concepto-label">Concepto de los apuntes (DERECHO.docx)</div>
+  <blockquote>
+    <p>"Common law: el juez es un árbitro. Sistema contradictorio: las partes presentan sus argumentos y evidencias. El juez no investiga activamente el caso."</p>
+    <span class="source">— DERECHO.docx</span>
+  </blockquote>
+  <blockquote>
+    <p>"Debemos preguntarnos siempre el caso de la otra bancada. Es imposible hacer un buen análisis de una moción sin tener en cuenta qué va a decir la oposición."</p>
+    <span class="source">— APUNTES _NO BÁSICOS_ .docx</span>
+  </blockquote>
+  <div class="table-wrap"><table>
+    <tr><th>Día</th><th>Material</th><th>Tipo</th><th>Leer antes</th></tr>
+    <tr><td>Lun</td><td><strong>WUDC 2011 Final</strong> — THW invade Zimbabwe (info slide)</td><td>Ronda completa</td><td><strong>RRII - GENERAL.docx</strong></td></tr>
+    <tr><td>Mar</td><td><strong>Hong Kong Debate Open 2017 Semi</strong> — Rohingya state</td><td>Ronda</td><td><strong>RRII - GENERAL.docx</strong></td></tr>
+    <tr><td>Mié</td><td><strong>WUDC 2016 QF1</strong> — Black secessionary state</td><td>Ronda</td><td><strong>MOVIMIENTOS SOCIALES .docx</strong></td></tr>
+    <tr><td>Jue</td><td><strong>Yale IV 2016 Final</strong> — Believe in God</td><td>Ronda</td><td><strong>RELIGIÓN .docx</strong></td></tr>
+    <tr><td>Vie</td><td>iDebate Debatabase — preparar 5 mociones de áreas distintas</td><td>Práctica</td><td><a href="https://idebate.net/resources/debatabase" target="_blank">idebate.net</a></td></tr>
+  </table></div>
+</div>
+</details>
+
+<details class="semana f4">
+<summary><span class="num">S12</span> Integración: rondas recientes + simulación</summary>
+<div class="semana-body">
+  <div class="concepto-label">Concepto de los apuntes</div>
+  <blockquote>
+    <p>"En rondas eliminatorias: los jueces están cansados y son más erráticos. Debemos ser más pedagógicos. Pero también tienen expectativas. Debemos ser simples en lo macro y originales en lo micro."</p>
+    <span class="source">— APUNTES _NO BÁSICOS_ .docx</span>
+  </blockquote>
+  <blockquote>
+    <p>"Aviso importante: Lo normal NO ES analizar la moción en profundidad, a la perfección. Lo que interesa es tener una panorámica. Entender que gob va de 3 cosas, oposición va de otras 3, y que eso va a ser contradictorio en X Y y Z sentidos."</p>
+  </blockquote>
+  <div class="table-wrap"><table>
+    <tr><th>Día</th><th>Material</th><th>Tipo</th><th>Link</th></tr>
+    <tr><td>Lun</td><td>EUDC Copenhagen 2025 — Grand Final Open</td><td>Ronda reciente</td><td><a href="https://www.youtube.com/@CopenhagenEUDC2025" target="_blank">YouTube</a></td></tr>
+    <tr><td>Mar</td><td>EUDC Glasgow 2024 — Grand Final</td><td>Ronda reciente</td><td><a href="https://www.youtube.com/playlist?list=PLNEk7ee4-MoADiIo_vXWhmWYBBlEBuey7" target="_blank">YouTube</a></td></tr>
+    <tr><td>Mié</td><td>WUDC Vietnam 2024 — Semis y Finals</td><td>Ronda reciente</td><td><a href="https://www.youtube.com/playlist?list=PLAntmD_yHPRDv99mfBsEsHZuAKnCEQ1RJ" target="_blank">YouTube</a></td></tr>
+    <tr><td>Jue</td><td>Shengwu Li — Playlist (Oxford 2010 Champion)</td><td>Playlist</td><td><a href="https://www.youtube.com/playlist?list=PLTE6DMt52IQ83hwbbdy0AX5mlBiI6O4RT" target="_blank">YouTube</a></td></tr>
+    <tr><td>Vie</td><td><strong>Simular debate completo</strong> (4 speeches, 7min c/u) — grabarse</td><td>Práctica</td><td>—</td></tr>
+  </table></div>
+</div>
+</details>
+
+<!-- ================================================ ARSENAL -->
+<h2 id="arsenal">Arsenal: Todos los Recursos</h2>
+
+<div class="arsenal-grid">
+
+<div class="arsenal-card">
+<h3>Canales YouTube imprescindibles</h3>
+<div class="table-wrap"><table>
+  <tr><th>Canal</th><th>Contenido</th><th>Idioma</th><th>Link</th></tr>
+  <tr><td><strong>BP Online UFV</strong></td><td>Mejor recurso en español</td><td>ES</td><td><a href="https://www.youtube.com/channel/UCKSPj-5Sr21Dnyy8cg4de7g" target="_blank">YouTube</a></td></tr>
+  <tr><td><strong>Juanita Hincapié</strong></td><td>Técnica BP, whip, judging, ESL</td><td>ES/EN</td><td><a href="https://www.youtube.com/channel/UCWrEiwqP-05MTQzILHsrywQ" target="_blank">YouTube</a></td></tr>
+  <tr><td>Debaterbase (Sydney)</td><td>Workshops de top debaters</td><td>EN</td><td><a href="https://www.youtube.com/channel/UCLoRYBsLI8qvyaICrfIZaPA" target="_blank">YouTube</a></td></tr>
+  <tr><td>Oxford Union</td><td>Debates históricos alto nivel</td><td>EN</td><td><a href="https://www.youtube.com/@OxfordUnion" target="_blank">YouTube</a></td></tr>
+  <tr><td>Cambridge Union</td><td>Debates semanales</td><td>EN</td><td><a href="https://www.youtube.com/@cambridgeunionsoc1815" target="_blank">YouTube</a></td></tr>
+  <tr><td>Hart House Debating</td><td>Finales IV, recursos</td><td>EN</td><td><a href="https://www.youtube.com/@harthousedebatingclub9309" target="_blank">YouTube</a></td></tr>
+  <tr><td>Monash Debaters</td><td>Entrenamiento semanal</td><td>EN</td><td><a href="https://www.youtube.com/channel/UCsR0Bjprq48k8Saq6BLvdVA" target="_blank">YouTube</a></td></tr>
+  <tr><td>EUDC 2025 Copenhagen</td><td>Rondas y final recientes</td><td>EN</td><td><a href="https://www.youtube.com/@CopenhagenEUDC2025" target="_blank">YouTube</a></td></tr>
+</table></div>
+</div>
+
+<div class="arsenal-card">
+<h3>Playlists por debater</h3>
+<div class="table-wrap"><table>
+  <tr><th>Debater</th><th>Nota</th><th>Link</th></tr>
+  <tr><td><strong>Bo Seo</strong></td><td>WUDC 2016 Champion. El más estudiado.</td><td><a href="https://www.youtube.com/playlist?list=PL5Uayezk8HMXfVpcLLuZmndl9WyK3wNwm" target="_blank">Playlist</a></td></tr>
+  <tr><td><strong>Harish Natarajan</strong></td><td>EUDC Champion. El whip definitivo.</td><td><a href="https://www.youtube.com/playlist?list=PL6qY-ptEXTSMmaOwfDuQmpxsMKkKOrQml" target="_blank">Playlist</a></td></tr>
+  <tr><td><strong>Victor Finkel</strong></td><td>WUDC 2011 Best Speaker. PM architecture.</td><td><a href="https://www.youtube.com/playlist?list=PLYkGTSMfKpGzLIjb5o-QlbrmnBjw58t2x" target="_blank">Playlist</a></td></tr>
+  <tr><td><strong>Shengwu Li</strong></td><td>WUDC 2010 Champion (Oxford).</td><td><a href="https://www.youtube.com/playlist?list=PLTE6DMt52IQ83hwbbdy0AX5mlBiI6O4RT" target="_blank">Playlist</a></td></tr>
+</table></div>
+</div>
+
+<div class="arsenal-card">
+<h3>Webs y herramientas</h3>
+<div class="table-wrap"><table>
+  <tr><th>Recurso</th><th>Uso</th><th>Link</th></tr>
+  <tr><td><strong>Just Seo You Know</strong></td><td>Transcripciones + videos campeonatos</td><td><a href="https://justseoyouknow.com/" target="_blank">Web</a></td></tr>
+  <tr><td><strong>iDebate Debatabase</strong></td><td>700+ mociones pro/contra</td><td><a href="https://idebate.net/resources/debatabase" target="_blank">Web</a></td></tr>
+  <tr><td><strong>Hello Motions</strong></td><td>Mociones WUDC/EUDC históricas</td><td><a href="https://hellomotions.com/" target="_blank">Web</a></td></tr>
+  <tr><td>Debate Data</td><td>36.000 mociones + stats debaters</td><td><a href="https://debatedata.io/" target="_blank">Web</a></td></tr>
+  <tr><td>Train and Talk (ES)</td><td>Cursos Fàbregat + De la Puerta</td><td><a href="https://www.trainandtalkonline.es" target="_blank">Web</a></td></tr>
+  <tr><td>Debating For Everyone</td><td>Guía BP, cómo juzgar, crear club</td><td><a href="https://www.debatingforeveryone.com/" target="_blank">Web</a></td></tr>
+</table></div>
+</div>
+
+<div class="arsenal-card">
+<h3>Manuales PDF</h3>
+<div class="table-wrap"><table>
+  <tr><th>Documento</th><th>Qué contiene</th><th>Link</th></tr>
+  <tr><td><strong>WUDC Manual 2025/26</strong></td><td>Formato BP + cómo juzgar (oficial)</td><td><a href="https://www.nwforensics.org/su-debate/WUDC%20Manual%20Oct%2017%202025.pdf" target="_blank">PDF</a></td></tr>
+  <tr><td>Parker's Intro to BP</td><td>Análisis, refutación, framing</td><td><a href="https://www.nwforensics.org/su-debate/Parker%27s%20Intro%20to%20BP%20Guide%20-%20Analysis,%20Rebuttal,%20and%20Framing.pdf" target="_blank">PDF</a></td></tr>
+  <tr><td>Manchester Intro to BP</td><td>Introducción completa formato</td><td><a href="https://debatingunion.ssmu.ca/wp-content/uploads/2023/10/Introduction-to-British-Parliamentary-Debating.pdf" target="_blank">PDF</a></td></tr>
+  <tr><td>EUDC Judging Manual</td><td>Estándares de juicio EUDC</td><td><a href="https://esdachronos.nl/uploads/EUDC%20Judging%20Manual.pdf" target="_blank">PDF</a></td></tr>
+</table></div>
+</div>
+
+<div class="arsenal-card" style="background:rgba(110,231,183,.05);border-color:rgba(110,231,183,.2)">
+<h3>Libro y Podcast</h3>
+<p style="font-size:14px;margin-bottom:10px"><strong style="color:var(--text)">Good Arguments</strong> — Bo Seo (2022, Penguin). Parte memoir, parte manual de debate competitivo.</p>
+<p style="font-size:14px"><strong style="color:var(--text)">Structural Reasons Podcast</strong> — Niki Angelov &nbsp;<a href="https://open.spotify.com/show/2IutOyR7Ztn8bSLmYVo5fD" target="_blank">Spotify</a> — Ep. 16 primero.</p>
+</div>
+
+</div><!-- /arsenal-grid -->
+
+<!-- ================================================ RONDAS -->
+<h2 id="rondas">Rondas de Campeonato</h2>
+
+<h3 style="font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--star);margin:20px 0 12px">Top 10 Imprescindibles</h3>
+<div class="top10">
+  <div class="top10-item">
+    <div class="top10-num">1</div>
+    <div class="top10-content">
+      <div class="top10-title">WUDC 2016 Final — THB world's poor justified in pursuing complete Marxist revolution <em>Bo Seo PM + Fanele GW</em></div>
+      <div class="top10-foco">Ver con foco en: <span>estructura PM, extensión MG, síntesis del whip</span></div>
+    </div>
+  </div>
+  <div class="top10-item">
+    <div class="top10-num">2</div>
+    <div class="top10-content">
+      <div class="top10-title">EUDC 2012 — Amend US Constitution prohibit religious organizations <em>Harish GW</em></div>
+      <div class="top10-foco">Ver con foco en: <span>Modelo B del látigo, cómo explica los choques</span></div>
+    </div>
+  </div>
+  <div class="top10-item">
+    <div class="top10-num">3</div>
+    <div class="top10-content">
+      <div class="top10-title">WUDC 2016 Semi — Non-western colonized countries privilege pre-colonial history <em>Bo Seo MG + Fanele GW</em></div>
+      <div class="top10-foco">Ver con foco en: <span>diferenciación de la alta, incentivos y narrativas</span></div>
+    </div>
+  </div>
+  <div class="top10-item">
+    <div class="top10-num">4</div>
+    <div class="top10-content">
+      <div class="top10-title">HWS Round Robin 2015 — Civil society activists should not run for elected office <em>Michael Dunn-Goekjian DPM</em></div>
+      <div class="top10-foco">Ver con foco en: <span>reconstrucción, refutación integrada</span></div>
+    </div>
+  </div>
+  <div class="top10-item">
+    <div class="top10-num">5</div>
+    <div class="top10-content">
+      <div class="top10-title">Yale IV 2014 Semi — Support forced population transfers <em>Bo Seo MO</em></div>
+      <div class="top10-foco">Ver con foco en: <span>posicionamiento de extensión, cómo abre el turno</span></div>
+    </div>
+  </div>
+  <div class="top10-item">
+    <div class="top10-num">6</div>
+    <div class="top10-content">
+      <div class="top10-title">WUDC 2014 Final — India aggressive free market policies <em>Josh Zoffer PM</em></div>
+      <div class="top10-foco">Ver con foco en: <span>flagging macro, primer minuto</span></div>
+    </div>
+  </div>
+  <div class="top10-item">
+    <div class="top10-num">7</div>
+    <div class="top10-content">
+      <div class="top10-title">HWS RR 2014 Final — Environmental policy by unelected scientists <em>Whip con flow</em></div>
+      <div class="top10-foco">Ver con foco en: <span>cómo explica choques en látigo, comparativas</span></div>
+    </div>
+  </div>
+  <div class="top10-item">
+    <div class="top10-num">8</div>
+    <div class="top10-content">
+      <div class="top10-title">WUDC 2011 Final — THW invade Zimbabwe <em>Victor Finkel PM + info slide</em></div>
+      <div class="top10-foco">Ver con foco en: <span>cómo usar el info slide, mecanización</span></div>
+    </div>
+  </div>
+  <div class="top10-item">
+    <div class="top10-num">9</div>
+    <div class="top10-content">
+      <div class="top10-title">EUDC 2016 SF1 — Iran "eye for eye" acid attacks <em>Michael Dunn-Goekjian OW</em></div>
+      <div class="top10-foco">Ver con foco en: <span>wording peligroso + principios</span></div>
+    </div>
+  </div>
+  <div class="top10-item">
+    <div class="top10-num">10</div>
+    <div class="top10-content">
+      <div class="top10-title">Australs 2013 Final — Women criminally liable for fetal harms</div>
+      <div class="top10-foco">Ver con foco en: <span>cómo debatir sin conocimiento específico técnico</span></div>
+    </div>
+  </div>
+</div>
+
+<h3 style="font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:28px 0 12px">Por Posición de Speaker</h3>
+
+<p style="font-size:12px;font-weight:600;color:var(--fase1);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px">PM Speeches — flagging macro, estructura, primer minuto, carga mínima</p>
+<div class="table-wrap"><table>
+  <tr><th>★</th><th>Torneo</th><th>Motion</th><th>Speaker</th><th>Concepto clave</th></tr>
+  <tr><td><span class="stars">★★★</span></td><td>WUDC 2016 Final</td><td>Marxist revolution</td><td>Bo Seo</td><td>Encuadre + primer minuto</td></tr>
+  <tr><td><span class="stars">★★★</span></td><td>WUDC 2014 Final</td><td>India free market</td><td>Josh Zoffer</td><td>Flagging macro</td></tr>
+  <tr><td><span class="stars">★★</span></td><td>WUDC 2011 Final</td><td>Invade Zimbabwe</td><td>Victor Finkel</td><td>Uso del info slide</td></tr>
+  <tr><td><span class="stars">★★</span></td><td>WUDC 2010 Final</td><td>Media horror of war</td><td>Harvard A</td><td>Cargas de la prueba</td></tr>
+  <tr><td><span class="stars">★</span></td><td>USUDC 2015 Final</td><td>Undocumented immigrants</td><td>Bo Seo</td><td>Mecanización</td></tr>
+</table></div>
+
+<p style="font-size:12px;font-weight:600;color:var(--fase2);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px">Deputy / LO — Modelo A/B, reconstrucción, refutación integrada</p>
+<div class="table-wrap"><table>
+  <tr><th>★</th><th>Torneo</th><th>Rol</th><th>Motion</th><th>Concepto clave</th></tr>
+  <tr><td><span class="stars">★★★</span></td><td>HWS RR 2015</td><td>DPM</td><td>Civil society activists</td><td>Modelo B avanzado</td></tr>
+  <tr><td><span class="stars">★★★</span></td><td>WUDC 2016 QF1</td><td>DPM</td><td>Black secessionary state</td><td>Refutación + extensión</td></tr>
+  <tr><td><span class="stars">★★</span></td><td>WUDC 2011 Final</td><td>DPM</td><td>Invade Zimbabwe</td><td>Reconstrucción bajo presión</td></tr>
+  <tr><td><span class="stars">★★</span></td><td>EUDC 2014 R6</td><td>DPM</td><td>Blind voting</td><td>Wordings peligrosos</td></tr>
+</table></div>
+
+<p style="font-size:12px;font-weight:600;color:var(--fase3);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px">Extensions MG/MO — posicionamiento, diferenciación, exclusividad</p>
+<div class="table-wrap"><table>
+  <tr><th>★</th><th>Torneo</th><th>Rol</th><th>Motion</th><th>Concepto clave</th></tr>
+  <tr><td><span class="stars">★★★</span></td><td>Yale IV 2014 Semi</td><td>MO</td><td>Forced population transfers</td><td>Posicionamiento de extensión</td></tr>
+  <tr><td><span class="stars">★★★</span></td><td>WUDC 2016 Semi</td><td>MG</td><td>Non-western colonized countries</td><td>Narrativas + diferenciación</td></tr>
+  <tr><td><span class="stars">★★</span></td><td>Yale IV 2013 Final</td><td>MG</td><td>Pardon Treason by Referendum</td><td>Extensión sin double commit</td></tr>
+</table></div>
+
+<p style="font-size:12px;font-weight:600;color:var(--fase4);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px">Whips GW/OW — Modelo B, choques, comparativas diagonales</p>
+<div class="table-wrap"><table>
+  <tr><th>★</th><th>Torneo</th><th>Rol</th><th>Motion</th><th>Concepto clave</th></tr>
+  <tr><td><span class="stars">★★★</span></td><td>EUDC 2012</td><td>GW</td><td>Religious orgs electoral process</td><td>Modelo B látigo</td></tr>
+  <tr><td><span class="stars">★★★</span></td><td>WUDC 2016 Semi</td><td>GW</td><td>Non-western colonized countries</td><td>Síntesis + narrativas</td></tr>
+  <tr><td><span class="stars">★★★</span></td><td>HWS RR 2014 Final</td><td>GW</td><td>Environmental policy scientists</td><td>Flujo + comparativas (con flow)</td></tr>
+  <tr><td><span class="stars">★★</span></td><td>EUDC 2016 SF1</td><td>OW</td><td>Iran acid attacks</td><td>Principios deontológicos</td></tr>
+  <tr><td><span class="stars">★★</span></td><td>WUDC 2016 QF</td><td>OW</td><td>Black secessionary state</td><td>Comparativas cerradas</td></tr>
+</table></div>
+
+<h3 style="font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:28px 0 12px">Por Temática (leer el .docx ANTES de ver el round)</h3>
+<div class="table-wrap"><table>
+  <tr><th>Temática</th><th>Lee primero</th><th>Rondas para ver</th></tr>
+  <tr><td>Política Internacional</td><td><strong>RRII - GENERAL.docx</strong></td><td>WUDC 2011 Final (Zimbabwe) · Hong Kong 2017 Semi (Rohingya) · QIUP 2017 Final (Saudi Arabia)</td></tr>
+  <tr><td>Economía</td><td><strong>ECONOMÍA .docx</strong></td><td>WUDC 2014 Final (India free market) · Hart House 2010 Final (Cap income) · EUDC 2017 Semi (Financial dereg)</td></tr>
+  <tr><td>Política y Democracia</td><td><strong>POLÍTICA .docx</strong></td><td>EUDC 2014 (Blind voting) · HWS 2014 Final (Scientific experts) · EUDC 2013 (Knowledge test)</td></tr>
+  <tr><td>Raza e Identidad</td><td><strong>MOVIMIENTOS SOCIALES .docx</strong></td><td>WUDC 2016 QF1 (Black secessionary state) · Hart House 2010 Semi (Affirmative action)</td></tr>
+  <tr><td>Religión y Cultura</td><td><strong>RELIGIÓN .docx</strong></td><td>Yale IV 2016 (Believe in God) · EUDC 2012 (Religious orgs) · Seattle 2017 (World without religion)</td></tr>
+  <tr><td>Derecho y Justicia</td><td><strong>DERECHO.docx</strong></td><td>WUDC 2011 Final (Zimbabwe) · WUDC 2010 Final (Media horror of war) · Australs 2012 Semi</td></tr>
+  <tr><td>Biomedicina</td><td><strong>Biomedicina .docx</strong></td><td>Buscar mociones sobre farmacéuticas, salud pública, experimentos</td></tr>
+  <tr><td>Deporte</td><td><strong>DEPORTE.docx</strong></td><td>WUDC 2017 R3 (Sports leagues redistribute)</td></tr>
+  <tr><td>Arte</td><td><strong>ARTE.docx</strong></td><td>WUDC 2018 R4 (Museum art display)</td></tr>
+</table></div>
+
+<!-- ================================================ TORNEOS -->
+<h2 id="torneos">Torneos de Verano 2026</h2>
+<p style="font-size:12px;color:var(--muted);margin-bottom:16px">Fuente: <a href="https://docs.google.com/spreadsheets/d/1R9s3MAh1H_7rJ9NQhO18p6o7bvekrIDTk27l7emXk6o" target="_blank" style="color:var(--link)">Global Debating Spreadsheet</a></p>
+
+<h3 style="font-size:14px;font-weight:700;color:var(--fase1);margin:0 0 10px">BP Internacional</h3>
+<div class="table-wrap"><table>
+  <tr><th>Torneo</th><th>Dónde</th><th>Fecha</th><th>Precio</th><th>Inscripción</th></tr>
+  <tr><td><strong>European Round Robin 2026</strong></td><td>Oporto, Portugal</td><td>30-31 May</td><td>€140</td><td><a href="https://www.instagram.com/roundrobineurope/" target="_blank">Instagram</a></td></tr>
+  <tr><td>Utrecht Open 2026</td><td>Utrecht, Países Bajos</td><td>30-31 May</td><td>€65/equipo</td><td><a href="https://www.facebook.com/events/1503978804768665/" target="_blank">Facebook</a></td></tr>
+  <tr><td>Lund Summer</td><td>Lund, Suecia</td><td>5-8 Jun</td><td>550 SEK</td><td>Ver spreadsheet</td></tr>
+  <tr><td>Trinity Open 2026</td><td>Dublín, Irlanda</td><td>6-7 Jun</td><td>TBA</td><td><a href="https://fb.me/e/3OkeMQ4lW" target="_blank">Facebook</a></td></tr>
+  <tr><td>Oxford Charity Open III</td><td>Online</td><td>13-14 Jun</td><td>£60 mín.</td><td><a href="https://forms.gle/cQ9aJspqPfLaKfNc7" target="_blank">Form</a></td></tr>
+  <tr><td>CUSID x Connections Pro-Ams</td><td>Online</td><td>13-14 Jun</td><td>$70 CAD/equipo</td><td>—</td></tr>
+</table></div>
+
+<h3 style="font-size:14px;font-weight:700;color:var(--fase3);margin:20px 0 10px">Schools / WSDC</h3>
+<div class="table-wrap"><table>
+  <tr><th>Torneo</th><th>Fecha</th><th>Zona</th><th>Precio</th></tr>
+  <tr><td>Thistle Cup Pre WSDC</td><td>19-21 Jun</td><td>GMT+1</td><td>£80/equipo</td></tr>
+  <tr><td>Oxford WSDC 2026</td><td>26-28 Jun</td><td>GMT+1</td><td>£125/equipo</td></tr>
+  <tr><td>Prague Debate Spring 2026</td><td>9-12 Jul</td><td>Praga presencial</td><td>TBC</td></tr>
+  <tr><td>Kenya WSDC 2026</td><td>14-24 Jul</td><td>Nairobi presencial</td><td>—</td></tr>
+  <tr><td>Seasons WSDC 2026</td><td>5-6 Sep</td><td>GMT+1</td><td>$60-110 USD/equipo</td></tr>
+</table></div>
+
+</main>
+
+<footer>
+  <p>Santo Grial — Debate BP Verano 2026 &nbsp;·&nbsp; Apuntes de Abel integrados &nbsp;·&nbsp; Generado 2026-05-27</p>
+</footer>
+
+<script>
+document.querySelectorAll('nav a').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) {
+      e.preventDefault();
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+});
+</script>
+</body>
+</html>
